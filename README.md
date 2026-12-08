@@ -61,6 +61,23 @@ Ila sync ma daztch 3la chi version, beddelha f `libs.versions.toml` wla st3ml *A
 
 APK release: `Build → Generate Signed App Bundle / APK…`.
 
+### APK release b GitHub Actions
+
+- Kol push kaybni `Hmaya-release-unsigned.apk` (bla signature) w kay7ttou m3a `apksigner.jar` f un *draft release* (ghir nta li katchoufo).
+- Siyni b l-clé dyalk (`hmaya-release.jks`), dima b nefs l-clé, sinon ma t9derch tdir mise à jour bla ma tmss7 l-app:
+  ```
+  java -jar apksigner.jar sign --ks hmaya-release.jks --ks-key-alias hmaya \
+       --v1-signing-enabled true --out Hmaya.apk Hmaya-release-unsigned.apk
+  ```
+- Wla b Gradle f PC: `HMAYA_KEYSTORE`, `HMAYA_KEYSTORE_PASSWORD`, `HMAYA_KEY_ALIAS`, `HMAYA_KEY_PASSWORD` → `./gradlew assembleRelease`.
+- ⚠️ Ma t7ettch `hmaya-release.jks` f l-repo (public). 7ddih f blasa amena: ila tdi3, ma ghatb9ach t9der tdir mises à jour.
+- Zid `versionCode` f `app/build.gradle.kts` f kol version jdida.
+
+### Installation (Play Protect)
+
+Android kaybloki les APK li kaytleb Accessibilité ila jaw men barra Play Store ("App not installed").
+Tfi *Play Store → Play Protect → ⚙ → Scan apps with Play Protect*, installi, w rj3 sh3lo.
+
 ---
 
 ## 4. Configuration 3la telephone dyal drari

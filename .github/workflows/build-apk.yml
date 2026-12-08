@@ -22,6 +22,16 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace
 
+      - name: Inspect APK
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          "$BT"/aapt2 dump badging "$APK" | grep -vE "^(application-label-|locales|densities)"
+          "$BT"/aapt2 dump xmltree "$APK" --file AndroidManifest.xml | head -40
+          "$BT"/apksigner verify --verbose --print-certs "$APK"
+          unzip -l "$APK" | grep -E "\.so$|lib/" || echo "no native libs"
+
       - name: Upload APK
         uses: actions/upload-artifact@v5
         with:

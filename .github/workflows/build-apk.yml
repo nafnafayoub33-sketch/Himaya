@@ -22,65 +22,32 @@ jobs:
       # Validates gradle-wrapper.jar against Gradle's official checksums and caches dependencies.
       - uses: gradle/actions/setup-gradle@v5
 
-      - name: Build debug APK
+      # The release key never goes to GitHub: CI builds the release APK unsigned, and it is signed
+      # afterwards with the owner's keystore (apksigner.jar is attached for that).
+      - name: Build unsigned release APK
         run: |
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleRelease --stacktrace
           mkdir -p out
-          cp app/build/outputs/apk/debug/app-debug.apk out/Hmaya-debug.apk
-
-      # Release builds signed with a throwaway key made for this run only: they are test builds,
-      # so an update over them needs a reinstall.
-      - name: Build release APKs (temporary test key)
-        run: |
-          export HMAYA_KEYSTORE="$RUNNER_TEMP/test.jks" HMAYA_KEYSTORE_PASSWORD=testtest \
-                 HMAYA_KEY_ALIAS=hmaya HMAYA_KEY_PASSWORD=testtest
-          keytool -genkeypair -noprompt -keystore "$HMAYA_KEYSTORE" \
-            -storepass testtest -keypass testtest -alias hmaya \
-            -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Hmaya Test"
-          ./gradlew assembleRelease --stacktrace
-          cp app/build/outputs/apk/release/*.apk out/Hmaya-release-test.apk
-
-          # Diagnostic build without the accessibility service, only to see whether the phone
-          # refuses to install apps that declare one. The manifest change is not kept.
-          python3 - <<'EOF'
-          import pathlib, re
-          p = pathlib.Path("app/src/main/AndroidManifest.xml")
-          s = p.read_text()
-          t = re.sub(r'\s*<service\s+android:name="\.guard\.GuardAccessibilityService".*?</service>', "", s, flags=re.S)
-          assert t != s, "accessibility service not found"
-          p.write_text(t)
-          EOF
-          ./gradlew assembleRelease --stacktrace
-          cp app/build/outputs/apk/release/*.apk out/Hmaya-test-sans-accessibilite.apk
-          git checkout -- app/src/main/AndroidManifest.xml
-
-      - name: Inspect APKs
-        run: |
+          cp app/build/outputs/apk/release/app-release-unsigned.apk out/Hmaya-release-unsigned.apk
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          echo "build-tools: $BT"
-          for APK in out/*.apk; do
-            echo "===== $APK"
-            "$BT"/aapt2 dump badging "$APK" | grep -vE "^(application-label-|locales|densities|uses-permission)"
-            "$BT"/aapt2 dump xmltree "$APK" --file AndroidManifest.xml | sed -n '/E: application/,/E: activity/p'
-            "$BT"/apksigner verify --verbose "$APK" | grep -E "Verif|WARNING|ERROR"
-            "$BT"/zipalign -c -P 16 -v 4 "$APK" | tail -2
-          done
+          cp "$BT"/lib/apksigner.jar out/apksigner.jar
+          "$BT"/aapt2 dump badging out/Hmaya-release-unsigned.apk | grep -E "^(package|sdkVersion|targetSdkVersion|provides-component)"
 
-      - name: Upload APKs
+      - name: Upload build outputs
         uses: actions/upload-artifact@v5
         with:
-          name: Hmaya-apks
-          path: out/*.apk
+          name: Hmaya-release-unsigned
+          path: out/*
           if-no-files-found: error
 
       # Draft releases are visible only to people with write access to the repo.
-      - name: Attach APKs to a draft release
+      - name: Attach to a draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           SHORT=${GITHUB_SHA::7}
-          gh release create "apk-$SHORT" out/*.apk --draft --target "$GITHUB_SHA" \
-            --title "Hmaya APK $SHORT" --notes "Debug and test-signed release APKs built from $GITHUB_SHA"
+          gh release create "apk-$SHORT" out/* --draft --target "$GITHUB_SHA" \
+            --title "Hmaya APK $SHORT" --notes "Unsigned release APK built from $GITHUB_SHA"
 
       - name: Unit tests
         run: ./gradlew testDebugUnitTest

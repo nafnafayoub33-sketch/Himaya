@@ -23,26 +23,42 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
-
-      # Release build signed with a throwaway key made for this run only:
-      # it is a test build, so updates over it need the same build or a reinstall.
-      - name: Build release APK (temporary test key)
         run: |
-          keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/test.jks" \
+          ./gradlew assembleDebug --stacktrace
+          mkdir -p out
+          cp app/build/outputs/apk/debug/app-debug.apk out/Hmaya-debug.apk
+
+      # Release builds signed with a throwaway key made for this run only: they are test builds,
+      # so an update over them needs a reinstall.
+      - name: Build release APKs (temporary test key)
+        run: |
+          export HMAYA_KEYSTORE="$RUNNER_TEMP/test.jks" HMAYA_KEYSTORE_PASSWORD=testtest \
+                 HMAYA_KEY_ALIAS=hmaya HMAYA_KEY_PASSWORD=testtest
+          keytool -genkeypair -noprompt -keystore "$HMAYA_KEYSTORE" \
             -storepass testtest -keypass testtest -alias hmaya \
             -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Hmaya Test"
-          ./gradlew assembleRelease --stacktrace \
-            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/test.jks" \
-            -Pandroid.injected.signing.store.password=testtest \
-            -Pandroid.injected.signing.key.alias=hmaya \
-            -Pandroid.injected.signing.key.password=testtest
+          ./gradlew assembleRelease --stacktrace
+          cp app/build/outputs/apk/release/*.apk out/Hmaya-release-test.apk
+
+          # Diagnostic build without the accessibility service, only to see whether the phone
+          # refuses to install apps that declare one. The manifest change is not kept.
+          python3 - <<'EOF'
+          import pathlib, re
+          p = pathlib.Path("app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          t = re.sub(r'\s*<service\s+android:name="\.guard\.GuardAccessibilityService".*?</service>', "", s, flags=re.S)
+          assert t != s, "accessibility service not found"
+          p.write_text(t)
+          EOF
+          ./gradlew assembleRelease --stacktrace
+          cp app/build/outputs/apk/release/*.apk out/Hmaya-test-sans-accessibilite.apk
+          git checkout -- app/src/main/AndroidManifest.xml
 
       - name: Inspect APKs
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           echo "build-tools: $BT"
-          for APK in app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/*.apk; do
+          for APK in out/*.apk; do
             echo "===== $APK"
             "$BT"/aapt2 dump badging "$APK" | grep -vE "^(application-label-|locales|densities|uses-permission)"
             "$BT"/aapt2 dump xmltree "$APK" --file AndroidManifest.xml | sed -n '/E: application/,/E: activity/p'
@@ -50,11 +66,11 @@ jobs:
             "$BT"/zipalign -c -P 16 -v 4 "$APK" | tail -2
           done
 
-      - name: Upload APK
+      - name: Upload APKs
         uses: actions/upload-artifact@v5
         with:
-          name: Hmaya-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: Hmaya-apks
+          path: out/*.apk
           if-no-files-found: error
 
       # Draft releases are visible only to people with write access to the repo.
@@ -63,10 +79,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           SHORT=${GITHUB_SHA::7}
-          cp app/build/outputs/apk/debug/app-debug.apk Hmaya.apk
-          cp app/build/outputs/apk/release/*.apk Hmaya-release-test.apk
-          gh release create "apk-$SHORT" Hmaya.apk Hmaya-release-test.apk --draft --target "$GITHUB_SHA" \
-            --title "Hmaya APK $SHORT" --notes "Debug APK and test-signed release APK built from $GITHUB_SHA"
+          gh release create "apk-$SHORT" out/*.apk --draft --target "$GITHUB_SHA" \
+            --title "Hmaya APK $SHORT" --notes "Debug and test-signed release APKs built from $GITHUB_SHA"
 
       - name: Unit tests
         run: ./gradlew testDebugUnitTest

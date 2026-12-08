@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Never translate: the guard recognises its own settings screens by this exact name. -->
+    <string name="app_name" translatable="false">Hmaya</string>
+
+    <!-- System texts -->
+    <string name="notification_channel_protection">Protection</string>
+    <string name="notification_active_title">Protection active</string>
+    <string name="notification_active_text">Les sites pour adultes sont bloqués sur cet appareil.</string>
+    <string name="accessibility_description">Hmaya contrôle l\'adresse affichée dans les navigateurs et le texte tapé pour bloquer le contenu pour adultes, ferme les applications interdites par le parent et empêche de désactiver la protection. Rien n\'est enregistré ni envoyé : tout se passe sur le téléphone.</string>
+    <string name="admin_explanation">Empêche la désinstallation de Hmaya sans le code PIN parent.</string>
+    <string name="admin_disable_warning">Désactiver Hmaya supprime la protection de l\'enfant.</string>
+
+    <!-- PIN -->
+    <string name="create_pin_title">Configuration parent</string>
+    <string name="create_pin_intro">Choisissez un code PIN parent (4 à 8 chiffres, 6 conseillés). Il sera demandé pour ouvrir l\'espace parent, modifier ou désactiver la protection.</string>
+    <string name="pin_label">Code PIN</string>
+    <string name="new_pin_label">Nouveau code PIN</string>
+    <string name="pin_confirm_label">Confirmer le code PIN</string>
+    <string name="create_pin_button">Créer le code PIN</string>
+    <string name="pin_error_format">Le code doit contenir de 4 à 8 chiffres.</string>
+    <string name="pin_error_mismatch">Les deux codes ne sont pas identiques.</string>
+    <string name="pin_error_wrong">Code incorrect. Essais restants avant blocage : %1$d.</string>
+    <string name="pin_error_locked">Trop d\'essais. Réessayez à %1$s.</string>
+    <string name="pin_changed">Code PIN modifié.</string>
+
+    <!-- Lock screen -->
+    <string name="lock_title">Espace parent</string>
+    <string name="lock_status_on">Protection active</string>
+    <string name="lock_status_off">Protection incomplète</string>
+    <string name="unlock_button">Déverrouiller</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Espace parent</string>
+    <string name="lock_button">Verrouiller</string>
+    <string name="status_ok">Tout est en place : l\'appareil est protégé.</string>
+    <string name="status_attention">Il manque des étapes. Complétez la liste ci-dessous.</string>
+    <string name="status_disabled">Protection désactivée : l\'enfant n\'est pas protégé.</string>
+    <string name="state_done">Fait</string>
+    <string name="state_missing">À faire</string>
+
+    <string name="section_checklist">Protection</string>
+    <string name="check_filter_title">Filtre des sites</string>
+    <string name="check_filter_desc">Bloque les sites pour adultes dans toutes les applications et force SafeSearch sur Google, Bing et YouTube.</string>
+    <string name="check_always_on_title">VPN permanent</string>
+    <string name="check_always_on_desc">Dans les réglages VPN, touchez ⚙ à côté de Hmaya et activez « VPN permanent ». N\'activez PAS « Bloquer les connexions sans VPN » : Internet serait coupé.</string>
+    <string name="check_lockdown_warning">« Bloquer les connexions sans VPN » est activé : désactivez-le, sinon Internet ne fonctionne pas.</string>
+    <string name="check_guard_title">Surveillance de l\'écran</string>
+    <string name="check_guard_desc">Service d\'accessibilité « Hmaya » : contrôle les navigateurs et le texte tapé, ferme les applications interdites et empêche de désactiver la protection. Rien n\'est enregistré ni envoyé.</string>
+    <string name="check_guard_restricted">Si l\'option est grisée (Android 13+), ouvrez Infos sur l\'appli → ⋮ → « Autoriser les paramètres restreints », puis réessayez.</string>
+    <string name="check_admin_title">Protection contre la désinstallation</string>
+    <string name="check_admin_desc">Administrateur de l\'appareil : empêche de désinstaller Hmaya.</string>
+    <string name="check_battery_title">Fonctionnement en arrière-plan</string>
+    <string name="check_battery_desc">Empêche le système d\'arrêter la protection pour économiser la batterie.</string>
+    <string name="check_private_dns_title">DNS privé</string>
+    <string name="check_private_dns_desc">Un DNS privé est configuré et peut contourner le filtre. Réglez-le sur « Automatique » ou « Désactivé » (Réseau et Internet → DNS privé).</string>
+    <string name="action_enable">Activer</string>
+    <string name="action_allow">Autoriser</string>
+    <string name="action_open_settings">Ouvrir les réglages</string>
+    <string name="action_app_info">Infos sur l\'appli</string>
+
+    <string name="section_maintenance">Mode maintenance</string>
+    <string name="maintenance_active">Réglages du téléphone déverrouillés jusqu\'à %1$s. Le filtre des sites reste actif.</string>
+    <string name="maintenance_inactive">Pour modifier les réglages du téléphone (applications, VPN, accessibilité…), déverrouillez-les temporairement.</string>
+    <string name="maintenance_start">Déverrouiller 15 min</string>
+    <string name="maintenance_end">Reverrouiller maintenant</string>
+
+    <string name="section_filter">Filtrage</string>
+    <string name="dns_provider_title">Service DNS familial</string>
+    <string name="dns_cleanbrowsing">CleanBrowsing Family (conseillé)</string>
+    <string name="dns_cleanbrowsing_desc">Bloque les sites pour adultes, les proxys/VPN et les sites mixtes. SafeSearch forcé sur Google, Bing et YouTube.</string>
+    <string name="dns_adguard">AdGuard Family</string>
+    <string name="dns_adguard_desc">Bloque les sites pour adultes, les publicités et les traqueurs. Recherche sécurisée quand c\'est possible.</string>
+    <string name="monitor_typing_title">Surveiller le texte tapé</string>
+    <string name="monitor_typing_desc">Bloque l\'écran quand un mot interdit est tapé (recherches, applications).</string>
+
+    <string name="section_lists">Listes</string>
+    <string name="list_blocked_sites">Sites bloqués</string>
+    <string name="list_allowed_sites">Sites autorisés</string>
+    <string name="list_keywords">Mots interdits</string>
+    <string name="list_blocked_apps">Applications bloquées</string>
+    <string name="list_count">Ajoutés par vous : %1$d</string>
+    <string name="blocked_sites_hint">ex. site.com (bloque aussi ses sous-domaines)</string>
+    <string name="allowed_sites_hint">ex. ecole.ma (jamais bloqué)</string>
+    <string name="keywords_hint">Mot ou expression</string>
+    <string name="invalid_domain">Adresse de site invalide.</string>
+    <string name="invalid_keyword">Mot trop court.</string>
+    <string name="apps_hint">Les applications cochées sont fermées dès leur ouverture.</string>
+    <string name="empty_list">Aucun élément. Les listes intégrées restent actives.</string>
+    <string name="add">Ajouter</string>
+    <string name="remove">Supprimer</string>
+    <string name="back">Retour</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+
+    <string name="section_security">Sécurité</string>
+    <string name="change_pin">Changer le code PIN</string>
+    <string name="protection_switch_title">Protection</string>
+    <string name="protection_switch_on">Activée</string>
+    <string name="protection_switch_off">Désactivée</string>
+    <string name="disable_confirm_title">Désactiver la protection ?</string>
+    <string name="disable_confirm_text">Le filtre des sites et la surveillance de l\'écran seront arrêtés jusqu\'à ce que vous les réactiviez.</string>
+    <string name="disable_confirm_button">Désactiver</string>
+
+    <!-- Block screen -->
+    <string name="blocked_title">Contenu bloqué</string>
+    <string name="blocked_text">Ce contenu n\'est pas adapté et a été bloqué.</string>
+    <string name="blocked_button">Retour à l\'accueil</string>
+</resources>

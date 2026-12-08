@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name is not translated on purpose (see values/strings.xml). -->
+
+    <string name="notification_channel_protection">الحماية</string>
+    <string name="notification_active_title">الحماية مفعّلة</string>
+    <string name="notification_active_text">المواقع الإباحية محجوبة على هذا الجهاز.</string>
+    <string name="accessibility_description">يراقب Hmaya العنوان الظاهر في المتصفحات والنص المكتوب لحجب المحتوى الإباحي، ويغلق التطبيقات التي منعها الوالد، ويمنع تعطيل الحماية. لا يتم حفظ أو إرسال أي شيء: كل شيء يتم على الهاتف.</string>
+    <string name="admin_explanation">يمنع إلغاء تثبيت Hmaya بدون الرقم السري للوالد.</string>
+    <string name="admin_disable_warning">إلغاء تفعيل Hmaya يزيل حماية الطفل.</string>
+
+    <string name="create_pin_title">إعداد الوالد</string>
+    <string name="create_pin_intro">اختر رقماً سرياً للوالد (من 4 إلى 8 أرقام، ويُنصح بـ 6). سيُطلب لفتح فضاء الوالد أو تعديل الحماية أو تعطيلها.</string>
+    <string name="pin_label">الرقم السري</string>
+    <string name="new_pin_label">الرقم السري الجديد</string>
+    <string name="pin_confirm_label">تأكيد الرقم السري</string>
+    <string name="create_pin_button">إنشاء الرقم السري</string>
+    <string name="pin_error_format">يجب أن يتكون الرقم السري من 4 إلى 8 أرقام.</string>
+    <string name="pin_error_mismatch">الرقمان غير متطابقين.</string>
+    <string name="pin_error_wrong">رقم خاطئ. المحاولات المتبقية قبل القفل: %1$d.</string>
+    <string name="pin_error_locked">محاولات كثيرة. أعد المحاولة على الساعة %1$s.</string>
+    <string name="pin_changed">تم تغيير الرقم السري.</string>
+
+    <string name="lock_title">فضاء الوالد</string>
+    <string name="lock_status_on">الحماية مفعّلة</string>
+    <string name="lock_status_off">الحماية غير مكتملة</string>
+    <string name="unlock_button">فتح</string>
+
+    <string name="dashboard_title">فضاء الوالد</string>
+    <string name="lock_button">قفل</string>
+    <string name="status_ok">كل شيء جاهز: الجهاز محمي.</string>
+    <string name="status_attention">بعض الخطوات ناقصة. أكمل القائمة أسفله.</string>
+    <string name="status_disabled">الحماية معطلة: الطفل غير محمي.</string>
+    <string name="state_done">تم</string>
+    <string name="state_missing">ناقص</string>
+
+    <string name="section_checklist">الحماية</string>
+    <string name="check_filter_title">فلتر المواقع</string>
+    <string name="check_filter_desc">يحجب المواقع الإباحية في كل التطبيقات ويفرض البحث الآمن على Google و Bing و YouTube.</string>
+    <string name="check_always_on_title">VPN دائم</string>
+    <string name="check_always_on_desc">في إعدادات VPN، اضغط على ⚙ بجانب Hmaya وفعّل «VPN دائم التشغيل». لا تفعّل «حظر الاتصالات بدون VPN» لأن الإنترنت سينقطع.</string>
+    <string name="check_lockdown_warning">خيار «حظر الاتصالات بدون VPN» مفعّل: عطّله، وإلا لن يعمل الإنترنت.</string>
+    <string name="check_guard_title">مراقبة الشاشة</string>
+    <string name="check_guard_desc">خدمة إمكانية الوصول «Hmaya»: تراقب المتصفحات والنص المكتوب، وتغلق التطبيقات الممنوعة، وتمنع تعطيل الحماية. لا يتم حفظ أو إرسال أي شيء.</string>
+    <string name="check_guard_restricted">إذا كان الخيار رمادياً (Android 13 فما فوق)، افتح معلومات التطبيق ← ⋮ ← «السماح بالإعدادات المقيدة» ثم أعد المحاولة.</string>
+    <string name="check_admin_title">الحماية من إلغاء التثبيت</string>
+    <string name="check_admin_desc">مسؤول الجهاز: يمنع إلغاء تثبيت Hmaya.</string>
+    <string name="check_battery_title">العمل في الخلفية</string>
+    <string name="check_battery_desc">يمنع النظام من إيقاف الحماية لتوفير البطارية.</string>
+    <string name="check_private_dns_title">DNS الخاص</string>
+    <string name="check_private_dns_desc">تم ضبط DNS خاص وقد يتجاوز الفلتر. اجعله «تلقائي» أو «إيقاف» (الشبكة والإنترنت ← DNS الخاص).</string>
+    <string name="action_enable">تفعيل</string>
+    <string name="action_allow">سماح</string>
+    <string name="action_open_settings">فتح الإعدادات</string>
+    <string name="action_app_info">معلومات التطبيق</string>
+
+    <string name="section_maintenance">وضع الصيانة</string>
+    <string name="maintenance_active">إعدادات الهاتف مفتوحة حتى الساعة %1$s. فلتر المواقع يبقى مفعّلاً.</string>
+    <string name="maintenance_inactive">لتعديل إعدادات الهاتف (التطبيقات، VPN، إمكانية الوصول…) افتحها مؤقتاً.</string>
+    <string name="maintenance_start">فتح لمدة 15 دقيقة</string>
+    <string name="maintenance_end">إعادة القفل الآن</string>
+
+    <string name="section_filter">الفلترة</string>
+    <string name="dns_provider_title">خدمة DNS العائلية</string>
+    <string name="dns_cleanbrowsing">CleanBrowsing Family (موصى به)</string>
+    <string name="dns_cleanbrowsing_desc">يحجب المواقع الإباحية والبروكسي/VPN والمواقع المختلطة. البحث الآمن مفروض على Google و Bing و YouTube.</string>
+    <string name="dns_adguard">AdGuard Family</string>
+    <string name="dns_adguard_desc">يحجب المواقع الإباحية والإعلانات والمتتبعات. بحث آمن عندما يكون ممكناً.</string>
+    <string name="monitor_typing_title">مراقبة النص المكتوب</string>
+    <string name="monitor_typing_desc">يغلق الشاشة عند كتابة كلمة ممنوعة (البحث، التطبيقات).</string>
+
+    <string name="section_lists">القوائم</string>
+    <string name="list_blocked_sites">المواقع المحجوبة</string>
+    <string name="list_allowed_sites">المواقع المسموحة</string>
+    <string name="list_keywords">الكلمات الممنوعة</string>
+    <string name="list_blocked_apps">التطبيقات المحجوبة</string>
+    <string name="list_count">أضفتها أنت: %1$d</string>
+    <string name="blocked_sites_hint">مثلاً site.com (يحجب نطاقاته الفرعية أيضاً)</string>
+    <string name="allowed_sites_hint">مثلاً ecole.ma (لا يُحجب أبداً)</string>
+    <string name="keywords_hint">كلمة أو عبارة</string>
+    <string name="invalid_domain">عنوان الموقع غير صحيح.</string>
+    <string name="invalid_keyword">الكلمة قصيرة جداً.</string>
+    <string name="apps_hint">التطبيقات المحددة تُغلق بمجرد فتحها.</string>
+    <string name="empty_list">لا توجد عناصر. القوائم المدمجة تبقى مفعّلة.</string>
+    <string name="add">إضافة</string>
+    <string name="remove">حذف</string>
+    <string name="back">رجوع</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+
+    <string name="section_security">الأمان</string>
+    <string name="change_pin">تغيير الرقم السري</string>
+    <string name="protection_switch_title">الحماية</string>
+    <string name="protection_switch_on">مفعّلة</string>
+    <string name="protection_switch_off">معطلة</string>
+    <string name="disable_confirm_title">تعطيل الحماية؟</string>
+    <string name="disable_confirm_text">سيتوقف فلتر المواقع ومراقبة الشاشة حتى تعيد تفعيلهما.</string>
+    <string name="disable_confirm_button">تعطيل</string>
+
+    <string name="blocked_title">محتوى محجوب</string>
+    <string name="blocked_text">هذا المحتوى غير مناسب وتم حجبه.</string>
+    <string name="blocked_button">الرجوع إلى الشاشة الرئيسية</string>
+</resources>

@@ -1,0 +1,87 @@
+# Hmaya - local blocklist (always active, on top of the family DNS provider).
+# One domain per line. An entry also blocks all its sub-domains.
+# A bare TLD (e.g. "xxx") blocks the whole extension.
+
+# --- Adult-only top level domains ---
+xxx
+porn
+sex
+adult
+sexy
+
+# --- Major adult sites (the family DNS covers millions more) ---
+pornhub.com
+pornhub.org
+pornhubpremium.com
+phncdn.com
+xvideos.com
+xvideos2.com
+xvideos-cdn.com
+xnxx.com
+xhamster.com
+xhamster.desi
+xhcdn.com
+youporn.com
+redtube.com
+tube8.com
+spankbang.com
+eporner.com
+txxx.com
+hclips.com
+beeg.com
+porntrex.com
+youjizz.com
+tnaflix.com
+empflix.com
+drtuber.com
+sunporno.com
+motherless.com
+porn.com
+brazzers.com
+onlyfans.com
+fansly.com
+chaturbate.com
+stripchat.com
+bongacams.com
+livejasmin.com
+cam4.com
+camsoda.com
+myfreecams.com
+erome.com
+rule34.paheal.net
+e-hentai.org
+exhentai.org
+nhentai.net
+hanime.tv
+hqporner.com
+4tube.com
+porn300.com
+ixxx.com
+nuvid.com
+slutload.com
+pornone.com
+efukt.com
+fapello.com
+sxyprn.com
+
+# --- Encrypted DNS endpoints (DNS-over-HTTPS/TLS) used to bypass the filter ---
+dns.google
+dns.google.com
+cloudflare-dns.com
+one.one.one.one
+dns.quad9.net
+doh.opendns.com
+dns.nextdns.io
+dns.adguard.com
+dns.adguard-dns.com
+unfiltered.adguard-dns.com
+dns-unfiltered.adguard.com
+doh.cleanbrowsing.org
+dns.sb
+doh.dns.sb
+dns.mullvad.net
+doh.mullvad.net
+dns.controld.com
+freedns.controld.com
+# Firefox canary domain: when it does not resolve, Firefox keeps DNS-over-HTTPS off.
+use-application-dns.net

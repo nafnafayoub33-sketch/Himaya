@@ -1,0 +1,59 @@
+# Hmaya - keywords checked in browser addresses, searches and typed text.
+# Rules:
+#   - 3 letters or fewer  -> whole word only ("sex" blocks "sex videos", not "sussex")
+#   - longer entries      -> matched anywhere ("porn" inside "pornhub.com")
+#   - "=word"             -> force whole-word matching for a longer word
+#   - "~text"             -> force matching anywhere for a short word
+# Text is normalised first: lower case, accents/tashkeel removed, Arabic letter
+# variants unified (أ إ آ -> ا, ة -> ه, ى -> ي) and leetspeak folded (p0rn -> porn).
+
+# --- English / international ---
+porn
+xvideo
+xnxx
+xhamster
+pornhub
+redtube
+youporn
+spankbang
+brazzers
+hentai
+onlyfans
+chaturbate
+stripchat
+livejasmin
+camgirl
+nsfw
+xxx
+sex
+=sexy
+=sexe
+=sexo
+=nude
+=nudes
+=naked
+=nudity
+=boobs
+=tits
+=milf
+=blowjob
+=bdsm
+=erotic
+=erotique
+=pussy
+
+# --- French / Spanish ---
+porno
+=salope
+=desnuda
+
+# --- Arabic (normalised forms) ---
+~سكس
+اباحي
+افلام جنس
+=نيك
+=عاري
+=عاريه
+=عاريات
+=شرموطه
+=قحبه

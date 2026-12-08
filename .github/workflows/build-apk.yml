@@ -25,15 +25,30 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Inspect APK
+      # Release build signed with a throwaway key made for this run only:
+      # it is a test build, so updates over it need the same build or a reinstall.
+      - name: Build release APK (temporary test key)
         run: |
-          APK=app/build/outputs/apk/debug/app-debug.apk
+          keytool -genkeypair -noprompt -keystore "$RUNNER_TEMP/test.jks" \
+            -storepass testtest -keypass testtest -alias hmaya \
+            -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Hmaya Test"
+          ./gradlew assembleRelease --stacktrace \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/test.jks" \
+            -Pandroid.injected.signing.store.password=testtest \
+            -Pandroid.injected.signing.key.alias=hmaya \
+            -Pandroid.injected.signing.key.password=testtest
+
+      - name: Inspect APKs
+        run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           echo "build-tools: $BT"
-          "$BT"/aapt2 dump badging "$APK" | grep -vE "^(application-label-|locales|densities)"
-          "$BT"/aapt2 dump xmltree "$APK" --file AndroidManifest.xml | head -40
-          "$BT"/apksigner verify --verbose --print-certs "$APK"
-          unzip -l "$APK" | grep -E "\.so$|lib/" || echo "no native libs"
+          for APK in app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/release/*.apk; do
+            echo "===== $APK"
+            "$BT"/aapt2 dump badging "$APK" | grep -vE "^(application-label-|locales|densities|uses-permission)"
+            "$BT"/aapt2 dump xmltree "$APK" --file AndroidManifest.xml | sed -n '/E: application/,/E: activity/p'
+            "$BT"/apksigner verify --verbose "$APK" | grep -E "Verif|WARNING|ERROR"
+            "$BT"/zipalign -c -P 16 -v 4 "$APK" | tail -2
+          done
 
       - name: Upload APK
         uses: actions/upload-artifact@v5
@@ -43,14 +58,15 @@ jobs:
           if-no-files-found: error
 
       # Draft releases are visible only to people with write access to the repo.
-      - name: Attach APK to a draft release
+      - name: Attach APKs to a draft release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           SHORT=${GITHUB_SHA::7}
           cp app/build/outputs/apk/debug/app-debug.apk Hmaya.apk
-          gh release create "apk-$SHORT" Hmaya.apk --draft --target "$GITHUB_SHA" \
-            --title "Hmaya APK $SHORT" --notes "Debug APK built from $GITHUB_SHA"
+          cp app/build/outputs/apk/release/*.apk Hmaya-release-test.apk
+          gh release create "apk-$SHORT" Hmaya.apk Hmaya-release-test.apk --draft --target "$GITHUB_SHA" \
+            --title "Hmaya APK $SHORT" --notes "Debug APK and test-signed release APK built from $GITHUB_SHA"
 
       - name: Unit tests
         run: ./gradlew testDebugUnitTest

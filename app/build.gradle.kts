@@ -6,7 +6,10 @@ plugins {
 android {
     namespace = "com.hmaya.guard"
     compileSdk {
-        version = release(37)
+        // Compose 1.13 needs Android API 37.1 or later to compile against.
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
